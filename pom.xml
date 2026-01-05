@@ -27,6 +27,7 @@
 
   <modules>
     <module>mall-ai-common</module>
+    <module>mall-ai-search</module>
   </modules>
 
   <dependencyManagement>
