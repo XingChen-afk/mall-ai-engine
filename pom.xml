@@ -28,6 +28,7 @@
   <modules>
     <module>mall-ai-common</module>
     <module>mall-ai-search</module>
+    <module>mall-ai-recommend</module>
   </modules>
 
   <dependencyManagement>
