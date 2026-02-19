@@ -1,11 +1,15 @@
 package io.github.wugaoyan.mallai.recommend.service;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
+import io.github.wugaoyan.mallai.common.llm.LlmClient;
+import io.github.wugaoyan.mallai.common.math.Vectors;
 import io.github.wugaoyan.mallai.common.web.ApiResponse;
 import io.github.wugaoyan.mallai.recommend.client.SearchClient;
 import io.github.wugaoyan.mallai.recommend.client.SearchHitView;
@@ -21,10 +25,13 @@ public class RecommendService {
 
     private final BehaviorRepository behaviors;
     private final SearchClient searchClient;
+    private final LlmClient llm;
 
-    public RecommendService(BehaviorRepository behaviors, SearchClient searchClient) {
+    public RecommendService(
+        BehaviorRepository behaviors, SearchClient searchClient, LlmClient llm) {
         this.behaviors = behaviors;
         this.searchClient = searchClient;
+        this.llm = llm;
     }
 
     @Cacheable(cacheNames = "recommendations", key = "#userId + ':' + #topN")
@@ -34,8 +41,36 @@ public class RecommendService {
             return List.of();
         }
         String interest = buildInterestQuery(recent);
-        List<SearchHitView> candidates = fetchCandidates(interest, topN);
-        return candidates.stream().limit(topN).map(this::toRecommendation).toList();
+        List<SearchHitView> candidates = fetchCandidates(interest, topN * 3);
+        List<SearchHitView> ranked = rerankByInterest(interest, candidates);
+        return ranked.stream().limit(topN).map(this::toRecommendation).toList();
+    }
+
+    /**
+     * 用大模型的向量能力对候选做重排：把用户兴趣画像与候选标题分别向量化，
+     * 按 {@code 0.5 * 语义召回分 + 0.5 * 兴趣相似度} 融合后重新排序。
+     */
+    private List<SearchHitView> rerankByInterest(String interest, List<SearchHitView> candidates) {
+        if (candidates.isEmpty()) {
+            return candidates;
+        }
+        float[] userVec = llm.embed(interest);
+        List<String> titles = candidates.stream().map(h -> nullToEmpty(h.title())).toList();
+        List<float[]> titleVecs = llm.embed(titles);
+
+        List<Scored> scored = new ArrayList<>(candidates.size());
+        for (int i = 0; i < candidates.size(); i++) {
+            double blended =
+                0.5 * candidates.get(i).score() + 0.5 * Vectors.cosine(userVec, titleVecs.get(i));
+            scored.add(new Scored(candidates.get(i), blended));
+        }
+        return scored.stream()
+            .sorted(Comparator.comparingDouble(Scored::score).reversed())
+            .map(Scored::hit)
+            .toList();
+    }
+
+    private record Scored(SearchHitView hit, double score) {
     }
 
     private String buildInterestQuery(List<UserEvent> events) {
