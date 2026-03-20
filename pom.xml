@@ -30,6 +30,7 @@
     <module>mall-ai-search</module>
     <module>mall-ai-recommend</module>
     <module>mall-ai-chat</module>
+    <module>mall-ai-gateway</module>
   </modules>
 
   <dependencyManagement>
