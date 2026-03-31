@@ -1,0 +1,94 @@
+# 本地一键起依赖中间件 + 四个服务。
+# 默认大模型走离线 stub；接真实大模型时设置 LLM_PROVIDER / LLM_API_KEY 等环境变量。
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  search:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        MODULE: mall-ai-search
+    environment:
+      MONGO_URI: mongodb://mongo:27017/mall_ai
+      RABBIT_HOST: rabbitmq
+      LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      - mongo
+      - rabbitmq
+    ports:
+      - "8082:8082"
+
+  recommend:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        MODULE: mall-ai-recommend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/mall_ai
+      REDIS_HOST: redis
+      SEARCH_URL: http://search:8082
+      LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      - mongo
+      - redis
+      - search
+    ports:
+      - "8081:8081"
+
+  chat:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        MODULE: mall-ai-chat
+    environment:
+      REDIS_HOST: redis
+      SEARCH_URL: http://search:8082
+      LLM_PROVIDER: ${LLM_PROVIDER:-stub}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      - redis
+      - search
+    ports:
+      - "8083:8083"
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        MODULE: mall-ai-gateway
+    environment:
+      RECOMMEND_URL: http://recommend:8081
+      SEARCH_URL: http://search:8082
+      CHAT_URL: http://chat:8083
+    depends_on:
+      - recommend
+      - search
+      - chat
+    ports:
+      - "8080:8080"
+
+volumes:
+  mongo-data:
