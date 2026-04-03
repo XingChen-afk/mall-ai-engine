@@ -1,0 +1,14 @@
+[
+  {"id": "p1001", "title": "降噪无线蓝牙耳机 入耳式", "category": "数码/耳机", "description": "主动降噪，单次续航 8 小时，适合通勤与运动", "price": 299, "sales": 5200},
+  {"id": "p1002", "title": "开放式骨传导运动耳机", "category": "数码/耳机", "description": "不入耳更安全，跑步骑行佩戴稳固，IPX7 防水", "price": 399, "sales": 2100},
+  {"id": "p1003", "title": "千元价位 5G 智能手机 8+256G", "category": "数码/手机", "description": "大电池长续航，三摄影像系统，学生党与备用机首选", "price": 1299, "sales": 8800},
+  {"id": "p1004", "title": "14 英寸轻薄笔记本电脑 锐龙版", "category": "数码/电脑", "description": "16G 内存，轻办公与网课，重量约 1.4kg", "price": 3699, "sales": 1500},
+  {"id": "p1005", "title": "机械键盘 87 键 红轴 有线", "category": "数码/配件", "description": "热插拔轴体，PBT 键帽，办公游戏两用", "price": 259, "sales": 3300},
+  {"id": "p1006", "title": "北欧风实木学习桌 1.2 米", "category": "家居/家具", "description": "环保板材，稳固承重，适合书房与儿童房", "price": 699, "sales": 900},
+  {"id": "p1007", "title": "人体工学办公椅 可躺", "category": "家居/家具", "description": "腰部支撑，网布透气，久坐不累", "price": 899, "sales": 1700},
+  {"id": "p1008", "title": "全棉四件套 1.8 米床", "category": "家居/床品", "description": "亲肤纯棉，裸睡级别，多色可选", "price": 329, "sales": 4100},
+  {"id": "p1009", "title": "胶囊咖啡机 家用小型", "category": "厨房/电器", "description": "一键萃取，兼容主流胶囊，适合办公室", "price": 549, "sales": 1200},
+  {"id": "p1010", "title": "运动跑步鞋 男款 透气", "category": "服饰/鞋靴", "description": "轻量缓震，透气网面，日常通勤跑步皆宜", "price": 359, "sales": 6400},
+  {"id": "p1011", "title": "纯棉短袖 T 恤 基础款", "category": "服饰/上衣", "description": "240g 重磅棉，不易变形，多色基础百搭", "price": 89, "sales": 9700},
+  {"id": "p1012", "title": "便携保温杯 316 不锈钢 500ml", "category": "百货/水具", "description": "12 小时保温，密封防漏，办公出行随身", "price": 119, "sales": 5300}
+]
