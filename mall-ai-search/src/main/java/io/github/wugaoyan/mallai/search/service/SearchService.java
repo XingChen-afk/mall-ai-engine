@@ -30,6 +30,9 @@ public class SearchService {
     }
 
     public List<SearchHit> search(String query, int topK) {
+        if (query == null || query.isBlank()) {
+            return List.of();
+        }
         float[] q = llm.embed(query);
         List<SearchHit> hits = new ArrayList<>();
         for (ProductVector pv : vectors.findAll()) {
