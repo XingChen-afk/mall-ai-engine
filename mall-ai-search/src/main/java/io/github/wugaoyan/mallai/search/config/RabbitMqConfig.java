@@ -15,7 +15,7 @@ import io.github.wugaoyan.mallai.common.event.MqTopics;
 
 /** RabbitMQ 拓扑与 JSON 消息转换器。 */
 @Configuration
-public class MessagingConfig {
+public class RabbitMqConfig {
 
     @Bean
     public TopicExchange mallAiExchange() {
