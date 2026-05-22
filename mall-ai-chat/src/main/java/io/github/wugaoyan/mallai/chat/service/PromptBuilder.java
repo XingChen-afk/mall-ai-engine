@@ -19,6 +19,9 @@ public class PromptBuilder {
         "你是电商平台的智能客服。请依据下面检索到的商品资料回答用户问题，"
             + "资料不足时如实说明，不要编造不存在的商品。\n商品资料：\n";
 
+    /** 注入提示词的商品资料上限，避免上下文过长抬高 token 成本。 */
+    private static final int MAX_CONTEXT_CHARS = 1200;
+
     public List<ChatMessage> build(
         String userMessage, List<SearchHitView> context, List<ChatTurn> history) {
         List<ChatMessage> messages = new ArrayList<>();
@@ -37,6 +40,10 @@ public class PromptBuilder {
             return sb.toString();
         }
         for (SearchHitView hit : context) {
+            if (sb.length() > MAX_CONTEXT_CHARS) {
+                sb.append("- ……（更多资料已省略）\n");
+                break;
+            }
             sb.append("- ")
                 .append(hit.title())
                 .append("（类目：")
