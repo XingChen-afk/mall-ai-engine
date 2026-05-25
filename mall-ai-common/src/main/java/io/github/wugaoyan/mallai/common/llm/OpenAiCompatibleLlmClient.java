@@ -62,8 +62,7 @@ public class OpenAiCompatibleLlmClient implements LlmClient {
             }
             return out;
         } catch (RestClientException e) {
-            throw new BusinessException(
-                ErrorCode.LLM_UNAVAILABLE, "调用 embedding 接口失败: " + e.getMessage(), e);
+            throw callFailed("embedding", e);
         }
     }
 
@@ -80,14 +79,18 @@ public class OpenAiCompatibleLlmClient implements LlmClient {
             }
             return resp.choices().get(0).message().content();
         } catch (RestClientException e) {
-            throw new BusinessException(
-                ErrorCode.LLM_UNAVAILABLE, "调用 chat 接口失败: " + e.getMessage(), e);
+            throw callFailed("chat", e);
         }
     }
 
     @Override
     public String provider() {
         return props.provider();
+    }
+
+    private BusinessException callFailed(String api, RestClientException e) {
+        return new BusinessException(
+            ErrorCode.LLM_UNAVAILABLE, "调用 " + api + " 接口失败: " + e.getMessage(), e);
     }
 
     private static float[] toFloatArray(List<Double> values) {
