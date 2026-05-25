@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-
 import io.github.wugaoyan.mallai.chat.memory.ChatTurn;
 import io.github.wugaoyan.mallai.chat.service.ChatService;
 import io.github.wugaoyan.mallai.chat.web.dto.ChatReply;
 import io.github.wugaoyan.mallai.chat.web.dto.ChatRequest;
 import io.github.wugaoyan.mallai.common.web.ApiResponse;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/chat")

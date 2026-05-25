@@ -7,12 +7,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-
 import io.github.wugaoyan.mallai.common.web.ApiResponse;
 import io.github.wugaoyan.mallai.recommend.model.UserEvent;
 import io.github.wugaoyan.mallai.recommend.repository.BehaviorRepository;
 import io.github.wugaoyan.mallai.recommend.web.dto.BehaviorRequest;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/behavior")

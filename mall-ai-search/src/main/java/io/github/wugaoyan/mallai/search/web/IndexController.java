@@ -5,13 +5,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import jakarta.validation.Valid;
-
 import io.github.wugaoyan.mallai.common.web.ApiResponse;
 import io.github.wugaoyan.mallai.search.model.ProductDoc;
 import io.github.wugaoyan.mallai.search.model.ProductVector;
 import io.github.wugaoyan.mallai.search.service.IndexService;
 import io.github.wugaoyan.mallai.search.web.dto.IndexRequest;
+
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/index")
