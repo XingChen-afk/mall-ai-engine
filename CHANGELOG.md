@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 与 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Planned
+- 用 HNSW / 向量数据库替换内存全量扫描的相似度检索。
+- 推荐重排的候选向量加缓存，减少对真实 embedding 接口的重复调用。
+- 网关接入注册中心（Nacos / Eureka）与统一鉴权、限流。
+
 ## [0.1.0] - 2026-06-29
 
 ### Added
