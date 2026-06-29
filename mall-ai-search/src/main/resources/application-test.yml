@@ -1,0 +1,11 @@
+# 测试环境：不连接任何外部中间件，统一使用离线 stub 大模型。
+spring:
+  rabbitmq:
+    listener:
+      simple:
+        auto-startup: false
+mall:
+  ai:
+    llm:
+      provider: stub
+      embedding-dim: 128
