@@ -1,5 +1,10 @@
 # mall-ai-engine
 
+[![CI](https://github.com/wugaoyan/mall-ai-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/wugaoyan/mall-ai-engine/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://adoptium.net/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2-brightgreen.svg)](https://spring.io/projects/spring-boot)
+
 电商场景下的 **AI 能力中台**：用一套 Spring Cloud 微服务，把 **商品推荐 / 智能客服 / 语义搜索** 三类大模型能力做成可独立部署、可独立扩展的服务。
 
 > 这是一个偏工程实践的练习项目：重点在「微服务怎么拆、向量怎么算、大模型怎么接得可插拔、没有 key 也能跑通」，而不是炫某个单点算法。
