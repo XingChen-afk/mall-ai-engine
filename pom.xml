@@ -13,7 +13,7 @@
 
   <groupId>io.github.wugaoyan.mallai</groupId>
   <artifactId>mall-ai-engine</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
+  <version>0.1.0</version>
   <packaging>pom</packaging>
 
   <name>mall-ai-engine</name>
