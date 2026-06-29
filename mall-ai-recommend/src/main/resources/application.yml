@@ -1,0 +1,27 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: mall-ai-recommend
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://localhost:27017/mall_ai}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+mall:
+  ai:
+    search:
+      url: ${SEARCH_URL:http://localhost:8082}
+    llm:
+      provider: ${LLM_PROVIDER:stub}
+      base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+      api-key: ${LLM_API_KEY:}
+      embedding-model: ${LLM_EMBED_MODEL:text-embedding-v2}
+      embedding-dim: 256
+
+logging:
+  level:
+    io.github.wugaoyan.mallai: INFO
