@@ -1,0 +1,18 @@
+# lefthook 本地 git 钩子：提交前格式化 java、检查前端 lint
+# 安装：go install github.com/evilmartians/lefthook@latest  或  npm i -g lefthook
+# 启用：lefthook install
+pre-commit:
+  parallel: true
+  commands:
+    spotless:
+      glob: "*.java"
+      run: mvn -q spotless:apply && git add {staged_files}
+    eslint:
+      root: "frontend/"
+      glob: "*.{js,ts,vue}"
+      run: npx eslint --fix {staged_files} && git add {staged_files}
+
+commit-msg:
+  commands:
+    no-token:
+      run: '! grep -nE "ghp_|gho_|github_pat_" {1}'
