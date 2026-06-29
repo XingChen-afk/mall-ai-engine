@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
@@ -27,6 +28,9 @@ public class RecommendService {
     private final SearchClient searchClient;
     private final LlmClient llm;
 
+    @Value("${mall.ai.recommend.cold-start-query:热门 推荐 好物 数码 家居 服饰}")
+    private String coldStartQuery;
+
     public RecommendService(
         BehaviorRepository behaviors, SearchClient searchClient, LlmClient llm) {
         this.behaviors = behaviors;
@@ -38,7 +42,9 @@ public class RecommendService {
     public List<Recommendation> recommend(String userId, int topN) {
         List<UserEvent> recent = behaviors.findTop20ByUserIdOrderByTsDesc(userId);
         if (recent.isEmpty()) {
-            return List.of();
+            // 冷启动：没有历史行为时，用一个通用的热门兴趣词做语义召回兜底
+            List<SearchHitView> popular = fetchCandidates(coldStartQuery, topN);
+            return popular.stream().limit(topN).map(this::toRecommendation).toList();
         }
         String interest = buildInterestQuery(recent);
         List<SearchHitView> candidates = fetchCandidates(interest, topN * 3);
