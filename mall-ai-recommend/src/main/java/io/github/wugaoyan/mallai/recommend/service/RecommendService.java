@@ -2,7 +2,9 @@ package io.github.wugaoyan.mallai.recommend.service;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -89,7 +91,17 @@ public class RecommendService {
 
     private List<SearchHitView> fetchCandidates(String query, int topK) {
         ApiResponse<List<SearchHitView>> resp = searchClient.search(query, topK);
-        return resp != null && resp.data() != null ? resp.data() : List.of();
+        List<SearchHitView> hits = resp != null && resp.data() != null ? resp.data() : List.of();
+        return dedupById(hits);
+    }
+
+    /** 同一商品可能被多次召回，按 productId 去重并保留首次出现的顺序。 */
+    private static List<SearchHitView> dedupById(List<SearchHitView> hits) {
+        Map<String, SearchHitView> unique = new LinkedHashMap<>();
+        for (SearchHitView hit : hits) {
+            unique.putIfAbsent(hit.productId(), hit);
+        }
+        return new ArrayList<>(unique.values());
     }
 
     private Recommendation toRecommendation(SearchHitView h) {
